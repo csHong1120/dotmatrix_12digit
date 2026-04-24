@@ -32,33 +32,43 @@ extern "C" {
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 	#define BUZZ_BUG_FIXED// [2025-04-12] CS.Hong
-	#define WEATHER_BUG_FIXED// [2025-05-31] CS.Hong
+	// #define WEATHER_BUG_FIXED// [2025-05-31] CS.Hong
+								// ? define? ESP8266?? D00? ?? ??? ? ??? ? ??.
+								// ??? ???? API? ?? ??? ???? ??? ??? ???.
+								// Gemini? ??? ?? ?? ??? ??? ? ??? ???.
+
+	#define WIFI_RESET_BUG_FIXED// [2026-04-23] CS.Hong
+								// ? defined? Wifi? ???? ?? UART? ???? ???? ?? ??? ???.
+
 	// #define WIFI_RESET_TEST// [2025-06-15] CS.Hong
+
+
 	#define MAX7219_MODULE_12
 
 
-	#define VERSION_NUM			132//01.31
-
+	// #define VERSION_NUM			132//01.31
+	// #define VERSION_NUM			201//8-digit	// [2026-04-24] CS.Hong  Weather & Dust with Gemini (edit esp8266)
+	#define VERSION_NUM				202//12-digit	// [2026-04-24] CS.Hong  Weather & Dust with Gemini (edit esp8266)
 
 	#define USE_RTC             	1
 
-	typedef uint32_t  				    dword;
-	typedef uint16_t  				    word;
-	typedef uint8_t   				    byte;
-	typedef int 	  				      errchk;
+	typedef uint32_t  				dword;
+	typedef uint16_t  				word;
+	typedef uint8_t   				byte;
+	typedef int 	  				errchk;
 
-	typedef uint32_t  				    u32;
-	typedef uint16_t  				    u16;
-	typedef uint8_t   				    u8;
+	typedef uint32_t  				u32;
+	typedef uint16_t  				u16;
+	typedef uint8_t   				u8;
 
-	typedef int32_t					      s32;
-	typedef int16_t  				      s16;
-	typedef int8_t   				      s8;
+	typedef int32_t					s32;
+	typedef int16_t  				s16;
+	typedef int8_t   				s8;
 
 	#define FONT_1608_0				    0
 	#define FONT_1612_1				    1
 	#define FONT_3216_2				    2
-	#define FONT_0604				      3
+	#define FONT_0604				    3
 	#define FONT_0808_G				    4
 	#define FONT_0808_M				    5
 	
@@ -282,15 +292,15 @@ extern "C" {
 	} TDustValue;
 	extern TDustValue dust;
 
-	#define STATE_TEMPERATURE		  0
-	#define STATE_HUMMIDITY			  1
+	#define STATE_TEMPERATURE		  	0
+	#define STATE_HUMMIDITY			  	1
 
-	#define DUST_PM1_0				    0
+	#define DUST_PM1_0					0
 	#define DUST_PM2_5				    1
-	#define DUST_PM10				      2
+	#define DUST_PM10					2
 
-	#define DUST_VALUE_UNKNOWN		1000
-	#define DUST_GRADE_UNKNOWN		10
+	#define DUST_VALUE_UNKNOWN			1000
+	#define DUST_GRADE_UNKNOWN			10
 
 
 
@@ -369,6 +379,7 @@ void Error_Handler(void);
 	#include "BiosUart.h"	// [2023-02-28] cs.Hong
 	#include "max7219.h"	// [2023-02-28] cs.Hong
 	#include "ssd1306.h"	// [2023-02-28] cs.Hong
+	#include "rtc.h"
 	#include "tim.h"
 
 /* USER CODE END Private defines */

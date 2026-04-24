@@ -142,8 +142,11 @@ void WifiProcess(byte sq)
 		sys.WiFiSeqBackup	= sys.WiFiSeq;
 		sys.WiFiSeq 		= WIFISEQ_MSGWAIT;//응답대기
 		Serial[CH2].RcvOK 	= NG;
-		// SendString(CH2, (byte *)"D00"); --> 명령에 응답이 없음	// [2025-04-06] CS.Hong
+#if defined(WEATHER_BUG_FIXED)
 		SendString(CH2, (byte *)"D03");//	--> 임시로 명령을 바꾸어서 시간 설정은 가능하도록 변경	// [2025-04-06] CS.Hong
+#else
+		SendString(CH2, (byte *)"D00");// [2026-04-23] CS.Hong, ESP8266 날씨 정보 정상 응답(with Gemini)
+#endif
 		break;
 	
 	case WIFISEQ_NTP://4
@@ -248,7 +251,7 @@ void WifiProcess(byte sq)
 			
 			//Error가 발생한건, 모듈의 응답이 없다는 결과이므로...
 			//모듈을 리셋하는 루틴 추가함.
-#if defined(WEATHER_BUG_FIXED)
+#if defined(WIFI_RESET_BUG_FIXED)
 			if(sys.WiFiSeqBackup >= WIFISEQ_WEATHER && sys.WiFiSeqBackup <= WIFISEQ_DUST) {
 				if(++sys.WiFiErrorCnt == WAIT_1MIN) {
 					// WIFI_RST_L();//Wi-Fi module Reset
@@ -584,19 +587,21 @@ void WeatherParse(byte *p)
 			break;
 		}
 	}
-	//weather.WeatherCode  //0:맑음,1:구름조금,2:구름많음,3:흐림,4:비,5:비/눈,6:눈/비,7:눈,8:err
+
+	// [2026-04-23] CS.Hong
+	//weather.WeatherCode  //0:맑음,1:구름조금,2:구름많음,3:흐림,4:비,5:비/눈,6:눈,7:천둥(소나기),8:err
 	if(weather.RainyCode == 0) {
-		if(weather.SkyCode == 1) 		weather.WeatherCode = 0;
-		else if(weather.SkyCode == 2) 	weather.WeatherCode = 1;
-		else if(weather.SkyCode == 3) 	weather.WeatherCode = 2;
-		else if(weather.SkyCode == 4) 	weather.WeatherCode = 3;
-		else 							weather.WeatherCode = 8;
+		if(weather.SkyCode == 1) 		weather.WeatherCode = 0;//맑음
+		else if(weather.SkyCode == 2) 	weather.WeatherCode = 1;//구름조금
+		else if(weather.SkyCode == 3) 	weather.WeatherCode = 2;//구름많음
+		else if(weather.SkyCode == 4) 	weather.WeatherCode = 3;//흐림
+		else 							weather.WeatherCode = 8;//에러
 	} else {
-		if(weather.RainyCode == 1) 		weather.WeatherCode = 4;
-		else if(weather.RainyCode == 2) weather.WeatherCode = 5;
-		else if(weather.RainyCode == 3) weather.WeatherCode = 6;
-		else if(weather.RainyCode == 4) weather.WeatherCode = 7;
-		else							weather.WeatherCode = 8;
+		if(weather.RainyCode == 1) 		weather.WeatherCode = 4;//비
+		else if(weather.RainyCode == 2) weather.WeatherCode = 5;//비/눈 
+		else if(weather.RainyCode == 3) weather.WeatherCode = 6;//눈
+		else if(weather.RainyCode == 4) weather.WeatherCode = 7;//소나기
+		else							weather.WeatherCode = 8;//에러
 	}
 	weather.Update = ON;
 }

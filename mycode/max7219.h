@@ -47,13 +47,25 @@
         /* 13 */SM_DISP_MAX
     };
 
-	static byte const WeatherState[7][9]  	= {"  Sunny \0",\
-											   "paCloudy\0",\
-											   "msCloudy\0",\
-											   " Cloudy \0",\
-											   "  Rain  \0",\
-											   "RainSnow\0",\
-											   "SnowRain\0"  };
+	// static byte const WeatherState[7][9]  	= {"  Sunny \0",\
+	// 										   "paCloudy\0",\
+	// 										   "msCloudy\0",\
+	// 										   " Cloudy \0",\
+	// 										   "  Rain  \0",\
+	// 										   "RainSnow\0",\
+	// 										   "SnowRain\0"  };
+
+	// [2026-04-23] CS.Hong
+	static byte const WeatherState[9][9]  	= {
+											   "  Sunny \0",		//0 맑음
+											   "SunCloud\0",		//1 구름조금
+											   " Cloudy \0",		//2	구름많음
+											   "Overcast\0",		//3 <<--- 흐림
+											   "  Rain  \0",		//4 비
+											   "RainSnow\0",		//5 비/눈
+											   "  Snow  \0",		//6 눈
+											   " Thunder\0",		//7 천둥
+											   " unknown\0"  };		//8 알수없음
 
 #if !USE_SPI1
 	#define SET_DOUT()			GPIOA->BSRR = AMTRIX_DOUT;//1

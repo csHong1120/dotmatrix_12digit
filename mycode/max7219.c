@@ -967,7 +967,7 @@ void DispMoveSmallTemp(byte movechar)
 
 void DispMoveSmallWeather(byte movechar)
 {
-    byte i, j, DgtTmp[12], clearBuf[12];
+    byte i, j, DgtTmp[12];//, clearBuf[12];
 #if !defined(WEATHER_BUG_FIXED)
 	byte tmpMon, tmpDay;
 #endif
@@ -1051,7 +1051,8 @@ void DispMoveSmallWeather(byte movechar)
                     #if defined(WEATHER_BUG_FIXED)
                         if(sys.time.min >= 15 && sys.time.min <= 25) {
                     #else
-                        if(sys.time.min >= 8) {
+                        // if(sys.time.min >= 8) {
+                        if(sys.time.min >= 8 && sys.time.min <= 15) {//시간의 범위를 두고 데이터를 가져옴// [2026-04-23] CS.Hong
                     #endif
 							if(sys.time.hour != dust.hour) {
 								if(sys.WiFiSeq == WIFISEQ_NOACTION) {
