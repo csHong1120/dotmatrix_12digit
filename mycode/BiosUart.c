@@ -389,6 +389,11 @@ void DustParse(byte *p)
 				} else {
 					dust.PM10grade = DUST_GRADE_UNKNOWN;
 				}
+			#if defined (DUST_MESSAGE_CHANGE)
+				// dust.PM10Val : 1:좋음, 2:보통, 3:나쁨, 4:아주나쁨, 250:Unknown
+				if(dust.PM10grade < 1) dust.PM10grade = 1;
+				else if(dust.PM10grade > 4) dust.PM10grade = 250;
+			#endif
 			}
 			break;
 
@@ -400,6 +405,11 @@ void DustParse(byte *p)
 				} else {
 					dust.PM2_5grade = DUST_GRADE_UNKNOWN;
 				}
+			#if defined (DUST_MESSAGE_CHANGE)
+				// dust.PM2_5grade : 1:좋음, 2:보통, 3:나쁨, 4:아주나쁨, 250:Unknown
+				if(dust.PM2_5grade < 1) dust.PM2_5grade = 1;
+				else if(dust.PM2_5grade > 4) dust.PM2_5grade = 250;
+			#endif
 			}
 			break;
 			

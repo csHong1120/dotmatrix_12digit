@@ -1063,21 +1063,65 @@ void DispMoveSmallWeather(byte movechar)
 						break;
 
 					case SM_DISP_DUST_2_5:
+            #if defined (DUST_MESSAGE_CHANGE)
+                        TempBuf = dust.PM2_5grade;//P2.5
+                        switch(TempBuf)
+                        {
+                            case 1:
+                                sprintf((char *)DgtTmp, "P25:Good\0");
+                                break;
+                            case 2:
+                                sprintf((char *)DgtTmp, "P25:Fair\0");
+                                break;
+                            case 3:
+                                sprintf((char *)DgtTmp, "P25: Bad\0");
+                                break;
+                            case 4:
+                                sprintf((char *)DgtTmp, "P25:vBad\0");
+                                break;
+                            case 250:
+                                sprintf((char *)DgtTmp, "P25:----\0");
+                                break;
+                        }
+            #else
 						TempBuf = dust.PM2_5Val;//P2.5
-						if(TempBuf >= DUST_VALUE_UNKNOWN) {
+                        if(TempBuf >= DUST_VALUE_UNKNOWN) {
 							sprintf((char *)DgtTmp, "P2.5:--- \0");
 						} else {
 							sprintf((char *)DgtTmp, "P2.5:%3d \0", TempBuf);
 						}
+            #endif
 						break;
 
 					case SM_DISP_DUST_10:
+            #if defined (DUST_MESSAGE_CHANGE)
+                        TempBuf = dust.PM10grade;//P10
+                        switch(TempBuf)
+                        {
+                            case 1:
+                                sprintf((char *)DgtTmp, "P10:Good\0");
+                                break;
+                            case 2:
+                                sprintf((char *)DgtTmp, "P10:Fair\0");
+                                break;
+                            case 3:
+                                sprintf((char *)DgtTmp, "P10: Bad\0");
+                                break;
+                            case 4:
+                                sprintf((char *)DgtTmp, "P10:vBad\0");
+                                break;
+                            case 250:
+                                sprintf((char *)DgtTmp, "P10:----\0");
+                                break;
+                        }
+            #else
 						TempBuf = dust.PM10Val;//P10
 						if(TempBuf >= DUST_VALUE_UNKNOWN) {
 							sprintf((char *)DgtTmp, "P10 :--- \0");
 						} else {
 							sprintf((char *)DgtTmp, "P10 :%3d \0", TempBuf);
 						}
+            #endif
 						break;
 						
 					case SM_DISP_WEATHER:

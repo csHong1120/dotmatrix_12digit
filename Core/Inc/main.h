@@ -42,13 +42,15 @@ extern "C" {
 
 	// #define WIFI_RESET_TEST// [2025-06-15] CS.Hong
 
-
 	#define MAX7219_MODULE_12
-
+	#define DUST_MESSAGE_CHANGE	// ???? ??? ???? ???? ?? ???? ?? // [2026-04-26] CS.Hong
+								// dust.PM10Val : 1:??, 2:??, 3:??, 4:????, 1000:Unknown
 
 	// #define VERSION_NUM			132//01.31
 	// #define VERSION_NUM			201//8-digit	// [2026-04-24] CS.Hong  Weather & Dust with Gemini (edit esp8266)
-	#define VERSION_NUM				202//12-digit	// [2026-04-24] CS.Hong  Weather & Dust with Gemini (edit esp8266)
+	// #define VERSION_NUM				202//12-digit	// [2026-04-24] CS.Hong  Weather & Dust with Gemini (edit esp8266)
+	#define VERSION_NUM				203//12-digit	// [2026-04-26] CS.Hong Dust Message change
+
 
 	#define USE_RTC             	1
 

@@ -104,4 +104,8 @@
         <path>H:\STM32\IAR_9301\DotmatrixCubeMx_V1_0\mycode\max7219.c</path>
         <encoding>System</encoding>
     </override>
+    <override>
+        <path>H:\STM32\IAR_9301\GIT_Dotmatrix_12digit\mycode\max7219.c</path>
+        <encoding>System</encoding>
+    </override>
 </userOverrides>
